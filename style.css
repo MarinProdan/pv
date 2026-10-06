@@ -1,0 +1,145 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #eef2f7;
+    color: #222;
+}
+
+/* Hlavička */
+
+header {
+    background: #1769aa;
+    color: white;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+header h1 {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 18px;
+}
+
+/* Chat */
+
+main {
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+.chat-container {
+    width: 100%;
+    max-width: 600px;
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Horní část chatu */
+
+.chat-header {
+    background: #1769aa;
+    color: white;
+    padding: 20px;
+}
+
+.chat-header h2 {
+    margin-bottom: 5px;
+}
+
+.chat-header span {
+    color: #9cffb0;
+    font-size: 14px;
+}
+
+/* Zprávy */
+
+.chat-box {
+    height: 400px;
+    padding: 20px;
+    overflow-y: auto;
+    background: #f7f9fc;
+}
+
+.message {
+    max-width: 75%;
+    padding: 12px 16px;
+    margin-bottom: 12px;
+    border-radius: 15px;
+    line-height: 1.4;
+}
+
+.bot {
+    background: #e1e8f0;
+    color: #222;
+    margin-right: auto;
+}
+
+.user {
+    background: #1769aa;
+    color: white;
+    margin-left: auto;
+}
+
+/* Zadávání zprávy */
+
+.chat-input {
+    display: flex;
+    padding: 15px;
+    border-top: 1px solid #ddd;
+    background: white;
+}
+
+.chat-input input {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    outline: none;
+    font-size: 15px;
+}
+
+.chat-input input:focus {
+    border-color: #1769aa;
+}
+
+.chat-input button {
+    margin-left: 10px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #1769aa;
+    color: white;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.chat-input button:hover {
+    background: #0d4f82;
+}
+
+/* Mobil */
+
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 30px;
+    }
+
+    .chat-box {
+        height: 350px;
+    }
+
+    .message {
+        max-width: 85%;
+    }
+}
