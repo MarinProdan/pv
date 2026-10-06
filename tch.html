@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Technická podpora</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Technická podpora</h1>
+        <p>Potřebujete pomoc? Náš chatbot vám poradí.</p>
+    </header>
+
+    <main>
+        <div class="chat-container">
+
+            <div class="chat-header">
+                <h2>🤖 SupportBot</h2>
+                <span>● Online</span>
+            </div>
+
+            <div id="chat-box" class="chat-box">
+                <div class="message bot">
+                    Ahoj! 👋 Jsem SupportBot. Jak vám můžu pomoci?
+                </div>
+            </div>
+
+            <div class="chat-input">
+                <input
+                    type="text"
+                    id="user-input"
+                    placeholder="Napište zprávu..."
+                    autocomplete="off"
+                >
+
+                <button onclick="sendMessage()">
+                    Odeslat
+                </button>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
