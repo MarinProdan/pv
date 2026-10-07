@@ -1,4 +1,4 @@
-* {
+** {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
@@ -62,10 +62,10 @@ main {
     font-size: 14px;
 }
 
-/* Zprávy */
+/* Chat */
 
 .chat-box {
-    height: 400px;
+    min-height: 400px;
     padding: 20px;
     overflow-y: auto;
     background: #f7f9fc;
@@ -85,36 +85,65 @@ main {
     margin-right: auto;
 }
 
-.user {
-    background: #1769aa;
-    color: white;
-    margin-left: auto;
+/* Odpověď z backendu */
+
+#answer {
+    max-width: 75%;
+    margin-top: 10px;
+    padding: 12px 16px;
+    background: #e1e8f0;
+    border-radius: 15px;
+    line-height: 1.4;
+    white-space: pre-wrap;
 }
 
-/* Zadávání zprávy */
+/* Formulář */
 
 .chat-input {
-    display: flex;
     padding: 15px;
     border-top: 1px solid #ddd;
     background: white;
 }
 
-.chat-input input {
-    flex: 1;
+/* E-mail */
+
+#email {
+    width: 100%;
     padding: 12px;
+    margin-bottom: 10px;
     border: 1px solid #ccc;
     border-radius: 8px;
     outline: none;
     font-size: 15px;
 }
 
-.chat-input input:focus {
+#email:focus {
     border-color: #1769aa;
 }
 
+/* Text zprávy */
+
+#question {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    outline: none;
+    font-size: 15px;
+    font-family: Arial, sans-serif;
+    resize: vertical;
+    min-height: 70px;
+}
+
+#question:focus {
+    border-color: #1769aa;
+}
+
+/* Tlačítko */
+
 .chat-input button {
-    margin-left: 10px;
+    width: 100%;
+    margin-top: 10px;
     padding: 12px 20px;
     border: none;
     border-radius: 8px;
@@ -128,17 +157,28 @@ main {
     background: #0d4f82;
 }
 
+.chat-input button:disabled {
+    background: #8aaec7;
+    cursor: not-allowed;
+}
+
 /* Mobil */
 
 @media (max-width: 600px) {
+
     header h1 {
         font-size: 30px;
     }
 
-    .chat-box {
-        height: 350px;
+    main {
+        padding: 20px 10px;
     }
 
+    .chat-box {
+        min-height: 350px;
+    }
+
+    #answer,
     .message {
         max-width: 85%;
     }
