@@ -24,24 +24,37 @@
                 <span>● Online</span>
             </div>
 
-            <div id="chat-box" class="chat-box">
+            <div class="chat-box">
+
                 <div class="message bot">
                     Ahoj! 👋 Jsem SupportBot. Jak vám můžu pomoci?
                 </div>
+
+                <!-- Odpověď serveru -->
+                <div id="answer"></div>
+
             </div>
 
-            <div class="chat-input">
+            <form id="question-form" class="chat-input">
+
                 <input
-                    type="text"
-                    id="user-input"
-                    placeholder="Napište zprávu..."
-                    autocomplete="off"
+                    type="email"
+                    id="email"
+                    placeholder="Váš e-mail (nepovinné)"
+                    autocomplete="email"
                 >
 
-                <button onclick="sendMessage()">
+                <textarea
+                    id="question"
+                    placeholder="Napište zprávu..."
+                    rows="2"
+                ></textarea>
+
+                <button type="submit">
                     Odeslat
                 </button>
-            </div>
+
+            </form>
 
         </div>
     </main>
