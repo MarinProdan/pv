@@ -4,7 +4,7 @@ from flask_cors import CORS
 
 app = Flask(__name__)
 
-# Pro školní projekt povolíme CORS všude (později se dá zpřísnit)
+
 CORS(app)
 
 @app.get("/")
@@ -20,7 +20,7 @@ def chat():
     if not message:
         return jsonify({"error": "message is required"}), 400
 
-    # Zatím fake odpověď (fáze BACKEND)
+    
     reply = f"[DEMO] Přijal jsem dotaz od {student}: {message}"
 
     return jsonify({"reply": reply})
