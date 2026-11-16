@@ -1,6 +1,6 @@
 const USE_BACKEND = true;
 
-const BACKEND_URL = "http://127.0.0.1:5500/tch.html";
+const BACKEND_URL = "https://pv-k56h.onrender.com";
 const STUDENT_ID = "Prodan_Marin_4A";
 
 const form = document.getElementById("question-form");
