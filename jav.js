@@ -19,9 +19,9 @@ form.addEventListener("submit", async (e) => {
     return;
   }
 
-  // vždy ukážeme "loading"
   answerDiv.textContent = "Zpracovávám dotaz…";
-  form.querySelector("button").disabled = true;
+  const submitBtn = form.querySelector("button");
+  if (submitBtn) submitBtn.disabled = true;
 
   try {
     const payload = {
@@ -30,7 +30,6 @@ form.addEventListener("submit", async (e) => {
       email: email || null
     };
 
-    // --- FAKE MODE (bez backendu) ---
     if (!USE_BACKEND) {
       answerDiv.textContent =
         `Demo odpověď (bez serveru)\n\n` +
@@ -39,19 +38,20 @@ form.addEventListener("submit", async (e) => {
       return;
     }
 
-    // --- REAL MODE (s backendem) ---
-    const res = await fetch(BACKEND_URL, {
+    const res = await fetch(`${BACKEND_URL}/chat`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload)
     });
 
+    const data = await res.json().catch(() => ({}));
+
     if (!res.ok) {
-      answerDiv.textContent = "Server vrátil chybu: " + res.status;
+      answerDiv.textContent = data.error
+        ? `Chyba serveru (${res.status}): ${data.error}`
+        : `Server vrátil chybu: ${res.status}`;
       return;
     }
-
-    const data = await res.json();
 
     if (data.reply) {
       answerDiv.textContent = data.reply;
@@ -64,7 +64,7 @@ form.addEventListener("submit", async (e) => {
     console.error(err);
     answerDiv.textContent = "Nepodařilo se spojit se serverem.";
   } finally {
-    form.querySelector("button").disabled = false;
+    if (submitBtn) submitBtn.disabled = false;
     textarea.value = "";
   }
 });
