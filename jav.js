@@ -1,6 +1,7 @@
 const USE_BACKEND = true;
 
 const BACKEND_URL = "https://pv-k56h.onrender.com";
+const CHAT_ENDPOINT = `${BACKEND_URL.replace(/\/+$/, "")}/chat`;
 const STUDENT_ID = "Prodan_Marin_4A";
 
 const form = document.getElementById("question-form");
@@ -19,7 +20,6 @@ form.addEventListener("submit", async (e) => {
     return;
   }
 
-  // vždy ukážeme "loading"
   answerDiv.textContent = "Zpracovávám dotaz…";
   form.querySelector("button").disabled = true;
 
@@ -30,7 +30,6 @@ form.addEventListener("submit", async (e) => {
       email: email || null
     };
 
-    // --- FAKE MODE (bez backendu) ---
     if (!USE_BACKEND) {
       answerDiv.textContent =
         `Demo odpověď (bez serveru)\n\n` +
@@ -39,19 +38,23 @@ form.addEventListener("submit", async (e) => {
       return;
     }
 
-    // --- REAL MODE (s backendem) ---
-    const res = await fetch(BACKEND_URL, {
+    const res = await fetch(CHAT_ENDPOINT, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload)
     });
 
+    const data = await res.json().catch(() => ({}));
+
     if (!res.ok) {
-      answerDiv.textContent = "Server vrátil chybu: " + res.status;
+      answerDiv.textContent =
+        `Server vrátil chybu ${res.status}` +
+        (data.error ? `: ${data.error}` : "") +
+        (Array.isArray(data.possible_causes) && data.possible_causes.length
+          ? `\n${data.possible_causes.join("\n")}`
+          : "");
       return;
     }
-
-    const data = await res.json();
 
     if (data.reply) {
       answerDiv.textContent = data.reply;
